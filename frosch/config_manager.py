@@ -33,18 +33,11 @@ class ConfigManager:
 
     def set_notifier(self, title: str, message: str):
         """Setter for notifcation message"""
-        self.title = title
-        self.message = message
+        pass
 
     def has_notifier(self):
         """Returns True if message and/or title is set"""
-        if self.message or self.title:
-            if not self.message:
-                self.message = ""
-            if not self.title:
-                self.title = ""
-            return True
-        return False
+        pass
 
     def from_kwargs(self, **kwargs):
         """Set all given kwargs as attributes, if attr exists"""
@@ -63,53 +56,22 @@ class ConfigManager:
     @property
     def theme(self):
         """Returns theme object of pygments"""
-        return self._theme
+        pass
 
     @theme.setter
     def theme(self, theme: Union[str, Style]):  # pylint: disable=E1136
         """Sets theme object of pygments for given string or already defined custom style"""
-        if isinstance(theme, str):
-            self._theme = ConfigManager._get_theme_from_string(theme)
-        else:
-            self._theme = theme
+        pass
 
     @staticmethod
     def _get_theme_from_string(theme_string: str) -> Style:
         """Import the according theme from pygments"""
-
-        pygment_styles_module_str = f"pygments.styles.{theme_string}"
-        style_class = f"{ConfigManager._capitalize_theme(theme_string)}Style"
-
-        try:
-            pygment_styles_module = importlib.import_module(pygment_styles_module_str)
-            pygment_style_class = getattr(pygment_styles_module, style_class)
-            return pygment_style_class
-        except ImportError as import_error:
-            raise ThemeNotExistsError(
-                f"Theme: '{theme_string}' does not exists.\nPlease check \
-https://github.com/HallerPatrick/frosch#configuration for more infos."
-            ) from import_error
-        except AttributeError as attr_error:  # pragma: no cover
-            raise ThemeNotExistsError(
-                f"Could not find style '{style_class}' in module '{pygment_styles_module_str}'"
-            ) from attr_error
+        pass
 
     @staticmethod
     def _capitalize_theme(theme_string: str) -> str:
         """Capitalize the theme correctly for import from pygments"""
-
-        # Use this if we only support 3.7 >
-        # if theme := ConsoleWriter._get_special_themes(theme_string):
-        #    return theme
-
-        theme = ConfigManager._get_special_themes(theme_string)
-        if theme:
-            return theme
-
-        if "_" in theme_string:
-            theme_string = theme_string.replace("_", " ")
-        theme_string = string.capwords(theme_string)
-        return theme_string.replace(" ", "_")
+        pass
 
     @staticmethod
     def _get_special_themes(
@@ -118,22 +80,7 @@ https://github.com/HallerPatrick/frosch#configuration for more infos."
         """Some theme names cannot be converted programmaticaly
         (or is just to much time to catch all cases), there
         map theme manually"""
-
-        themes = {
-            "bw": "BlackWhite",
-            "vs": "VisualStudio",
-            "inkpot": "InkPot",
-            "paraiso_dark": "ParaisoDark",
-            "paraiso_light": "ParaisoLight",
-            "rainbow_dash": "RainbowDash",
-            "solarized": "SolarizedDark",  # Just use dark for now
-            "stata_dark": "StataDark",
-            "stata_light": "StataLight",
-        }
-
-        if theme_string in themes:
-            return themes[theme_string]
-        return None
+        pass
 
     def initialize_datatype_hook_loader(self) -> HookLoader:
         """Initialize the loader, eventually with custom user created hooks"""

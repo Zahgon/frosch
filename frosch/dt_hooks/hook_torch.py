@@ -14,7 +14,7 @@ import torch
 
 def display_torch_tensor(tensor: torch.Tensor) -> str:
     """In most cases more usefull to get the dimensions of a tensor, than its values"""
-    return str(tensor.size())
+    pass
 
 
 hooks = {torch.Tensor: display_torch_tensor}
